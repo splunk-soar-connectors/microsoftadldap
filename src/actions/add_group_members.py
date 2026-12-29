@@ -94,9 +94,7 @@ def _modify_group_members(
         soar.set_summary(summary)
     soar.set_message(f"{function} member(s) {'to' if add else 'from'} group(s)")
     return [
-        GroupMemberOutput(member=m, function=function, group=g)
-        for m in members
-        for g in groups
+        GroupMemberOutput(member=m, function=function, group=g) for m in members for g in groups
     ]
 
 

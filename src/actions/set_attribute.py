@@ -50,9 +50,7 @@ class SetAttributeParams(Params):
 
 
 class SetAttributeOutput(ActionOutput):
-    status: str = OutputField(
-        column_name="Status", example_values=["success", "failed"]
-    )
+    status: str = OutputField(column_name="Status", example_values=["success", "failed"])
     message: str | None = None
 
 
@@ -67,13 +65,9 @@ class SetAttributeSummary(ActionOutput):
     render_as="table",
     summary_type=SetAttributeSummary,
 )
-def set_attribute(
-    params: SetAttributeParams, soar: SOARClient, asset: Asset
-) -> SetAttributeOutput:
+def set_attribute(params: SetAttributeParams, soar: SOARClient, asset: Asset) -> SetAttributeOutput:
     if params.action in ("ADD", "REPLACE") and params.value is None:
-        raise ValueError(
-            f"Value parameter must be filled when using {params.action} action"
-        )
+        raise ValueError(f"Value parameter must be filled when using {params.action} action")
 
     helper = LdapHelper(asset)
     user = params.user.lower()

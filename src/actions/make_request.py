@@ -75,9 +75,7 @@ class AdLdapMakeRequestOutput(ActionOutput):
 
 
 @app.make_request()
-def make_request(
-    params: AdLdapMakeRequestParams, asset: Asset
-) -> AdLdapMakeRequestOutput:
+def make_request(params: AdLdapMakeRequestParams, asset: Asset) -> AdLdapMakeRequestOutput:
     if params.headers:
         raise ActionFailure(
             "headers are not supported for LDAP requests; remove the headers parameter."
@@ -89,9 +87,7 @@ def make_request(
             "use GET, HEAD, or OPTIONS."
         )
 
-    attributes = (
-        params.query_parameters.strip() if params.query_parameters else "sAMAccountName"
-    )
+    attributes = params.query_parameters.strip() if params.query_parameters else "sAMAccountName"
     search_base = params.body.strip() if params.body else None
 
     helper = LdapHelper(asset)

@@ -49,9 +49,7 @@ def get_attributes(
     resp = helper.get_attributes(principals, params.attributes)
 
     entries = [
-        EntriesOutput(
-            dn=entry["dn"], attributes=AttributesOutput(**entry["attributes"])
-        )
+        EntriesOutput(dn=entry["dn"], attributes=AttributesOutput(**entry["attributes"]))
         for entry in resp["entries"]
     ]
 

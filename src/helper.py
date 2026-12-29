@@ -83,9 +83,7 @@ class LdapHelper:
 
     def get_filtered_response(self) -> list:
         try:
-            return [
-                i for i in self._ldap_connection.response if i["type"] != "searchResRef"
-            ]
+            return [i for i in self._ldap_connection.response if i["type"] != "searchResRef"]
         except Exception as e:
             logger.debug(f"get_filtered_response(), exception: {e!s}")
             return []
@@ -98,9 +96,7 @@ class LdapHelper:
         query += ")"
         return self.query(query, attributes)
 
-    def query(
-        self, search_filter: str, attributes: str, search_base: str | None = None
-    ) -> dict:
+    def query(self, search_filter: str, attributes: str, search_base: str | None = None) -> dict:
         self.bind()
         attrs = [i.strip() for i in attributes.split(";")]
         if search_base is None:
@@ -131,14 +127,10 @@ class LdapHelper:
         for entry in resp["entries"]:
             samaccountname = entry["attributes"]["sAMAccountName"].lower()
             if samaccountname in return_value:
-                return_value[samaccountname] = entry["attributes"][
-                    "distinguishedName"
-                ].lower()
+                return_value[samaccountname] = entry["attributes"]["distinguishedName"].lower()
         return return_value
 
-    def modify_group_members(
-        self, members: list[str], groups: list[str], add: bool
-    ) -> None:
+    def modify_group_members(self, members: list[str], groups: list[str], add: bool) -> None:
         self.bind()
         try:
             if add:
@@ -197,9 +189,7 @@ class LdapHelper:
         if not res:
             raise Exception(self._ldap_connection.result)
 
-    def set_attribute(
-        self, user_dn: str, attribute: str, value: str | None, action: str
-    ) -> None:
+    def set_attribute(self, user_dn: str, attribute: str, value: str | None, action: str) -> None:
         self.bind()
         changes = {}
         if action == "ADD":

@@ -23,9 +23,7 @@ class Asset(BaseAsset):
         description="The Active Directory Server hostname, IP, or VIP for binding"
     )
     username: str = AssetField(description="The username with which to bind to LDAP")
-    password: str = AssetField(
-        description="The password for the binding user", sensitive=True
-    )
+    password: str = AssetField(description="The password for the binding user", sensitive=True)
     force_ssl: bool | None = AssetField(
         description="Force the use of SSL protocol. Note that some actions are not possible without secure binding!",
         default=True,
@@ -33,9 +31,7 @@ class Asset(BaseAsset):
     validate_ssl_cert: bool | None = AssetField(
         description="Select if you want to validate the LDAP SSL certificate"
     )
-    ssl_port: int = AssetField(
-        description="The port to bind for SSL (default 636)", default=636
-    )
+    ssl_port: int = AssetField(description="The port to bind for SSL (default 636)", default=636)
 
 
 app = App(

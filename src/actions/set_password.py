@@ -33,9 +33,7 @@ class SetPasswordParams(Params):
         column_name="Target User",
     )
     password: str = Param(description="New password", required=True, sensitive=True)
-    confirm_password: str = Param(
-        description="Re-type the password", required=True, sensitive=True
-    )
+    confirm_password: str = Param(description="Re-type the password", required=True, sensitive=True)
 
 
 class SetPasswordOutput(ActionOutput):
@@ -55,9 +53,7 @@ class SetPasswordSummary(ActionOutput):
     render_as="table",
     summary_type=SetPasswordSummary,
 )
-def set_password(
-    params: SetPasswordParams, soar: SOARClient, asset: Asset
-) -> SetPasswordOutput:
+def set_password(params: SetPasswordParams, soar: SOARClient, asset: Asset) -> SetPasswordOutput:
     if params.password != params.confirm_password:
         raise ValueError("Passwords do not match")
 

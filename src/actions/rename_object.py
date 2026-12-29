@@ -42,9 +42,7 @@ class RenameObjectParams(Params):
 
 
 class RenameObjectOutput(ActionOutput):
-    status: str = OutputField(
-        column_name="Status", example_values=["success", "failed"]
-    )
+    status: str = OutputField(column_name="Status", example_values=["success", "failed"])
     message: str | None = None
 
 
@@ -62,9 +60,7 @@ class RenameObjectSummary(ActionOutput):
     render_as="table",
     summary_type=RenameObjectSummary,
 )
-def rename_object(
-    params: RenameObjectParams, soar: SOARClient, asset: Asset
-) -> RenameObjectOutput:
+def rename_object(params: RenameObjectParams, soar: SOARClient, asset: Asset) -> RenameObjectOutput:
     helper = LdapHelper(asset)
     obj = params.object.lower()
 

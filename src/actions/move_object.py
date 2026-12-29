@@ -48,9 +48,7 @@ class MoveObjectSummary(ActionOutput):
     render_as="table",
     summary_type=MoveObjectSummary,
 )
-def move_object(
-    params: MoveObjectParams, soar: SOARClient, asset: Asset
-) -> MoveObjectOutput:
+def move_object(params: MoveObjectParams, soar: SOARClient, asset: Asset) -> MoveObjectOutput:
     helper = LdapHelper(asset)
     helper.move_object(params.object, params.destination_ou)
 

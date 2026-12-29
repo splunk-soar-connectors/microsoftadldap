@@ -49,8 +49,8 @@ required-environments = [
 
 [tool.ruff]
 output-format = "full"  # <full|concise>
-fix = true
-target-version = "py313"
+line-length = 100
+target-version = "py39"
 
 [tool.ruff.lint]
 select = [
@@ -61,6 +61,7 @@ select = [
     "A",    # builtins
     "DTZ",  # datetime footguns
     "T10",  # breakpoints
+    "I",    # import sorting
     "ISC",  # implicit string concatenation
     "PT",   # pytest style
     "SIM",  # simplify
@@ -92,7 +93,6 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 "src/**/*" = [
     "PT",  # Disable pytest rules for src files
 ]
-"__init__.py" = ["F401", "UP035"]  # __init__.py file exceptions
 
 [tool.ruff.lint.pyupgrade]
 # Preserve types, even if a file imports `from __future__ import annotations`.

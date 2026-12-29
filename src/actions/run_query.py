@@ -20,9 +20,7 @@ from ..helper import LdapHelper
 
 
 class RunQueryParams(Params):
-    filter: str = Param(
-        description="The LDAP filter (must be in LDAP Syntax)", required=True
-    )
+    filter: str = Param(description="The LDAP filter (must be in LDAP Syntax)", required=True)
     search_base: str | None = Param(
         description="The search base to use in its distinguishedName format. If not specified, the "
         "'defaultNamingContext' will be used"
@@ -61,24 +59,18 @@ def render_display_attributes(output: list[QueryOutput]) -> dict:
             }
             for entry in item.entries
         ]
-        results.append(
-            {"data": True, "total_objects": len(entries), "entries": entries}
-        )
+        results.append({"data": True, "total_objects": len(entries), "entries": entries})
     return {"results": results}
 
 
 def run_query(params: RunQueryParams, soar: SOARClient, asset: Asset) -> QueryOutput:
     helper = LdapHelper(asset)
-    resp = helper.query(
-        params.filter, params.attributes, search_base=params.search_base
-    )
+    resp = helper.query(params.filter, params.attributes, search_base=params.search_base)
 
     entries = []
     for entry in resp["entries"]:
         attrs = {k.lower(): v for k, v in entry["attributes"].items()}
-        entries.append(
-            EntriesOutput(dn=entry["dn"], attributes=AttributesOutput(**attrs))
-        )
+        entries.append(EntriesOutput(dn=entry["dn"], attributes=AttributesOutput(**attrs)))
 
     total_objects = len(helper.get_filtered_response())
     soar.set_summary(QuerySummary(total_objects=total_objects))
