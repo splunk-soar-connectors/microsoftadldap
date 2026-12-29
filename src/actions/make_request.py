@@ -20,7 +20,6 @@ from soar_sdk.params import MakeRequestParams, Param
 from ..app import Asset, app
 from ..helper import LdapHelper
 
-
 _READ_ONLY_HTTP_METHODS = {"GET", "HEAD", "OPTIONS"}
 
 

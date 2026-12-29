@@ -58,7 +58,6 @@ from .actions.get_attributes import get_attributes, render_display_attributes
 from .actions.run_query import render_display_attributes as render_run_query
 from .actions.run_query import run_query
 
-
 app.register_action(
     run_query,
     description="Query Active Directory LDAP",

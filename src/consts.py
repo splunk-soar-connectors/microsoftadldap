@@ -14,7 +14,6 @@
 import os
 from pathlib import Path
 
-
 DEFAULT_TIMEOUT = 30  # seconds
 
 CA_CERTS_PEM = str(Path(os.getenv("PHANTOM_HOME", "/opt/phantom")) / "etc/cacerts.pem")

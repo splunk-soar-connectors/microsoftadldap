@@ -26,7 +26,6 @@ from soar_sdk.logging import getLogger
 
 from .consts import CA_CERTS_PEM
 
-
 logger = getLogger()
 
 

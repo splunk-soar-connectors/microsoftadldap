@@ -12,7 +12,6 @@ import pytest
 
 from src.app import app
 
-
 USER_DN = "cn=lab user,dc=example,dc=com"
 PLAINTEXT = "test-password"
 PASSWORD_ENVELOPE = "test-envelope-password"  # pragma: allowlist secret
